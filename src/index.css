@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+:root {
+  /*
+    Global print scaling factor.
+    Figma’s A4 “595×842” behaves like 72dpi (pt), while CSS px are 96dpi (4/3).
+    Tune this if you want print output slightly smaller/larger.
+  */
+  --print-scale: 1.25;
+}
+
+body {
+  margin: 0;
+  @apply font-sans;
+}
+
+/* Print: cards only */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .print-area {
+    display: block !important;
+  }
+
+  html,
+  body,
+  #root {
+    height: auto;
+    background: #fff;
+  }
+
+  /* Avoid printing the app's on-screen gray background (wastes ink). */
+  .bg-gray-50 {
+    background-color: transparent !important;
+  }
+
+  /* Let content flow across pages (no scroll containers in print). */
+  .app-shell {
+    display: block !important;
+    height: auto !important;
+  }
+
+  .app-scroll {
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  .print-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+
+    /* Scales *everything* (text, icons, borders, spacing) and affects layout in print. */
+    zoom: calc(var(--print-scale) * 100%);
+  }
+
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  @page {
+    margin: 12mm;
+  }
+}
