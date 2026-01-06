@@ -14,10 +14,10 @@ export const PERSON_ROLES: PersonRole[] = [
 ]
 
 export const PERSON_BACKGROUNDS = [
-  '/images/backgrounds/boid.png',
-  '/images/backgrounds/heart.png',
-  '/images/backgrounds/rainbow.png',
-  '/images/backgrounds/star.png',
+  'images/backgrounds/boid.png',
+  'images/backgrounds/heart.png',
+  'images/backgrounds/rainbow.png',
+  'images/backgrounds/star.png',
 ] as const
 
 export type PersonBackground = (typeof PERSON_BACKGROUNDS)[number]

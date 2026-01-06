@@ -1,15 +1,21 @@
 import type { Person } from '../models/person'
 
+const PUBLIC_BASE_URL = import.meta.env.BASE_URL
+
+function publicAssetUrl(path: string): string {
+  return `${PUBLIC_BASE_URL}${path}`
+}
+
 function roleIconSrc(role: Person['role']): string {
   switch (role) {
     case 'Engagement Search':
-      return '/images/icons/megaphone.png'
+      return publicAssetUrl('images/icons/megaphone.png')
     case 'Talent Search':
-      return '/images/icons/people.png'
+      return publicAssetUrl('images/icons/people.png')
     case 'Consultant':
-      return '/images/icons/computer.png'
+      return publicAssetUrl('images/icons/computer.png')
     default:
-      return '/images/icons/boid.png'
+      return publicAssetUrl('images/icons/boid.png')
   }
 }
 
@@ -28,7 +34,7 @@ export function PersonCard({ person }: { person: Person }) {
   return (
     <div
       className="print-card h-[273px] w-[242px] overflow-hidden border-4 border-[#A29AFF] bg-white bg-cover bg-center"
-      style={{ backgroundImage: `url(${person.background})` }}
+      style={{ backgroundImage: `url(${publicAssetUrl(person.background)})` }}
     >
       <div className="h-full w-full my-[8px] gap-[10px] text-center">
         <div className='flex flex-col gap-[8px]'>

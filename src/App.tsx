@@ -48,7 +48,8 @@ function normalizeRole(value: string | undefined): Person['role'] {
 
 function normalizeBackground(value: string | undefined): Person['background'] {
   const trimmed = (value ?? '').trim()
-  const match = PERSON_BACKGROUNDS.find((bg) => bg === trimmed)
+  const canonical = trimmed.startsWith('/') ? trimmed.slice(1) : trimmed
+  const match = PERSON_BACKGROUNDS.find((bg) => bg === canonical)
   return match ?? randomBackground()
 }
 
